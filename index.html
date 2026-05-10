@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Industrial — Revista Dominical · 11 de mayo de 2026</title>
+<meta name="description" content="Revista semanal de industria argentina: acero, puertos, petróleo, gas, agroindustria, automotriz y minería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1e8;--ink:#1a1a18;--accent:#c8401a;--muted:#6b6860;
+  --rule:#c9c5b8;--surface:#ede9de;
+  --steel:#1e3a5f;--port:#1a4a2e;--oil:#5c2d00;
+  --agro:#2d4a1a;--auto:#2a1a4a;--mining:#4a3a1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--ink);display:flex;align-items:center;padding:0 2rem;height:44px;border-bottom:2px solid var(--accent);gap:1rem}
+.nav-brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--paper);text-decoration:none;letter-spacing:-.5px;flex-shrink:0}
+.nav-brand em{color:var(--accent);font-style:italic}
+.nav-links{display:flex;list-style:none;overflow-x:auto;flex:1}
+.nav-links a{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,241,232,.6);text-decoration:none;padding:0 12px;line-height:44px;white-space:nowrap;border-left:.5px solid rgba(255,255,255,.1);transition:color .15s}
+.nav-links a:hover{color:var(--paper)}
+.nav-date{font-family:'DM Mono',monospace;font-size:9px;color:rgba(244,241,232,.4);white-space:nowrap;flex-shrink:0}
+
+/* TICKER */
+.ticker-wrap{background:var(--accent);overflow:hidden;padding:6px 0}
+.ticker{display:inline-block;white-space:nowrap;animation:tick 55s linear infinite;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#f4f1e8}
+@keyframes tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+
+/* MASTHEAD */
+.masthead{max-width:1100px;margin:0 auto;padding:3rem 2rem 1.5rem;text-align:center;border-bottom:3px double var(--ink)}
+.mast-eye{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.mast-title{font-family:'Playfair Display',serif;font-size:clamp(56px,10vw,96px);font-weight:900;line-height:.88;letter-spacing:-3px}
+.mast-title em{color:var(--accent);font-style:italic}
+.mast-tag{font-size:15px;font-weight:300;font-style:italic;color:var(--muted);margin-top:.8rem}
+.mast-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:.6rem;border-top:.5px solid var(--rule);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap;gap:.5rem}
+
+/* BAR */
+.ebar{background:var(--ink);color:rgba(244,241,232,.75);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:.5rem 2rem}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4caf50;margin-right:6px;vertical-align:middle}
+
+/* LAYOUT */
+.wrap{max-width:1100px;margin:0 auto;padding:0 2rem 5rem}
+
+/* SECTION */
+.sec{margin-top:3.5rem;padding-top:1.5rem;border-top:3px double var(--ink)}
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.sec-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:5px 12px;color:#f4f1e8;flex-shrink:0}
+.t-steel{background:var(--steel)}.t-port{background:var(--port)}.t-oil{background:var(--oil)}
+.t-agro{background:var(--agro)}.t-auto{background:var(--auto)}.t-mining{background:var(--mining)}
+.sec-rule{flex:1;height:.5px;background:var(--rule)}
+
+/* FEATURED */
+.featured{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;padding-bottom:2rem;border-bottom:.5px solid var(--rule);margin-bottom:2rem}
+@media(max-width:680px){.featured{grid-template-columns:1fr;gap:1.5rem}}
+.feat-hl{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;line-height:1.1;margin-bottom:.45rem}
+.art-hl{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;line-height:1.18;margin-bottom:.3rem}
+.byline{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;padding-bottom:.6rem;border-bottom:.5px solid var(--rule)}
+.body p{font-size:14.5px;line-height:1.82;margin-bottom:.9rem;color:#2a2a28}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:2rem}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{border-bottom:.5px solid var(--rule);padding-bottom:1.8rem}
+.card:last-child{border-bottom:none}
+.card-meta{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.card-desc{font-size:13.5px;line-height:1.72;color:#3a3a38;margin-bottom:.6rem}
+
+/* KPI */
+.kpi-row{display:grid;gap:10px;margin:1.2rem 0}
+.kpi-3{grid-template-columns:repeat(3,1fr)}.kpi-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:500px){.kpi-3,.kpi-2{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--surface);border:.5px solid var(--rule);padding:10px 14px}
+.kpi-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1}
+.kpi-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* PULLQUOTE */
+.pq{border-left:3px solid var(--accent);padding:.5rem 0 .5rem 1.2rem;margin:1.2rem 0;font-family:'Playfair Display',serif;font-size:17px;font-style:italic;line-height:1.45}
+.pq cite{display:block;font-family:'DM Mono',monospace;font-size:10px;font-style:normal;color:var(--muted);margin-top:.4rem;letter-spacing:.06em}
+
+/* SIDEBAR BOX */
+.sbox{background:var(--surface);border:.5px solid var(--rule);padding:1rem 1.1rem;margin-bottom:1rem}
+.sbox-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.sbox p,.sbox li{font-size:13px;line-height:1.65}
+.sbox ul{list-style:none;padding:0}
+.sbox ul li{padding:.3rem 0;border-bottom:.5px solid var(--rule);display:flex;gap:.5rem}
+.sbox ul li:last-child{border-bottom:none}
+.sbox ul li::before{content:"◆";color:var(--accent);flex-shrink:0;font-size:10px;margin-top:3px}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:.8rem}
+.tbl th{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);padding:5px 10px;text-align:left}
+.tbl td{padding:8px 10px;border-bottom:.5px solid var(--rule);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+
+/* DIVIDERS */
+.div-rule{border:none;border-top:.5px solid var(--rule);margin:1.5rem 0}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(244,241,232,.5);text-align:center;padding:2.5rem 2rem;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;line-height:2.2;margin-top:5rem}
+footer strong{color:var(--paper)}
+
+/* PRINT */
+@media print{.nav,.ticker-wrap,.ebar{display:none}.wrap{padding:0}.sec{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="nav-brand">La <em>Industrial</em></a>
+  <ul class="nav-links">
+    <li><a href="#acero">Acero</a></li>
+    <li><a href="#puertos">Puertos</a></li>
+    <li><a href="#petroleo">Petróleo</a></li>
+    <li><a href="#agro">Agroindustria</a></li>
+    <li><a href="#auto">Automotriz</a></li>
+    <li><a href="#mineria">Minería</a></li>
+  </ul>
+  <span class="nav-date">11 · 05 · 2026</span>
+</nav>
+
+<div class="ticker-wrap">
+  <span class="ticker">◆ YPF EBITDA RÉCORD: US$1.594M EN Q1 2026 ◆ VACA MUERTA APUNTA A 900.000 BARRILES DIARIOS ◆ MINERÍA ARGENTINA: US$9.000M EN EXPORTACIONES PROYECTADAS PARA 2026 ◆ CAMPANA: CHOQUE DE BUQUES EN LA HIDROVÍA ◆ TERNIUM APUESTA A ENERGÍA, AGRO Y MINERÍA ◆ VMOS COMPLETA ÚLTIMA SOLDADURA ◆ LITIO: PRODUCCIÓN SE TRIPLICÓ DESDE 2022 ◆</span>
+</div>
+
+<header class="masthead">
+  <div class="mast-eye">Edición dominical · 11 de mayo de 2026 · República Argentina</div>
+  <h1 class="mast-title">La <em>Industrial</em></h1>
+  <p class="mast-tag">Acero, puertos, petróleo, agroindustria, automotriz y minería — cada domingo</p>
+  <div class="mast-meta">
+    <span>Domingo 11 de mayo de 2026</span>
+    <span>Noticias reales de la semana · Fuentes verificadas</span>
+    <span>Año I · N.º 19</span>
+  </div>
+</header>
+
+<div class="ebar"><span class="dot"></span>Edición generada con datos reales · Ámbito · Infobae · iProfesional · ArgenPorts · El Economista · Bloomberg Línea</div>
+
+<main class="wrap">
+
+<!-- ══════════════════════════════════════════ -->
+<!-- ACERO -->
+<!-- ══════════════════════════════════════════ -->
+<section class="sec" id="acero">
+  <div class="sec-hdr"><span class="sec-tag t-steel">Acero & Siderurgia</span><div class="sec-rule"></div></div>
+  <div class="featured">
+    <div>
+      <h2 class="feat-hl">Ternium gira su estrategia: del mercado interno al agro, la energía y la minería</h2>
+      <p class="byline">iProfesional · 5 de mayo de 2026</p>
+      <div class="kpi-row kpi-3">
+        <div class="kpi"><div class="kpi-num">415.000 t</div><div class="kpi-lbl">Despachos Q1 2026</div></div>
+        <div class="kpi"><div class="kpi-num">7.000 t</div><div class="kpi-lbl">Exportaciones Q1</div></div>
+        <div class="kpi"><div class="kpi-num">99 MW</div><div class="kpi-lbl">Parque eólico propio</div></div>
+      </div>
+      <div class="body">
+        <p>Ternium Argentina, el gigante siderúrgico del grupo Techint, está reescribiendo su modelo de negocios. Históricamente atada al ciclo de la construcción civil y la industria automotriz, la compañía decidió clavar su bandera en tres sectores que hoy actúan como motores de la macroeconomía: energía, minería y agronegocios.</p>
+        <p>La estrategia no es casual. Los resultados del primer trimestre confirmaron que, mientras los despachos para el consumo masivo y la línea blanca enfrentan vientos en contra, los sectores vinculados a la exportación mantienen una resiliencia que la empresa no está dispuesta a dejar pasar. El mercado doméstico aportó 408.000 toneladas, con las exportaciones acotadas a apenas 7.000 toneladas.</p>
+        <p>La apuesta pasa por el Régimen de Incentivo para Grandes Inversiones (RIGI), que está convirtiendo proyectos de litio y cobre del norte argentino de la etapa exploratoria a la de construcción. Cada planta de litio o campamento minero que se levanta demanda acero de alta resistencia — una oportunidad que antes iba al sector inmobiliario. El nuevo parque eólico de 99 MW, inaugurado en diciembre de 2024, además redujo costos energéticos y mejoró la matriz ambiental de la compañía.</p>
+      </div>
+    </div>
+    <div>
+      <div class="pq">"Las cadenas de valor industriales del país continúan en desventaja frente a sus pares externos, con mayores costos impositivos, logísticos y regulatorios."<cite>— Ternium Argentina, balance anual 2025</cite></div>
+      <div class="sbox">
+        <div class="sbox-lbl">Destinos de exportación 2024</div>
+        <ul>
+          <li>Norteamérica (EE.UU. y Canadá) — 47%</li>
+          <li>Centro y Sudamérica — 45%</li>
+          <li>Europa y otros — 8%</li>
+        </ul>
+      </div>
+      <div class="sbox">
+        <div class="sbox-lbl">Puerto de salida principal</div>
+        <p>Campana (provincia de Buenos Aires) — terminal Siderca para tubos sin costura. Ramallo para aceros planos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PUERTOS -->
+<!-- ══════════════════════════════════════════ -->
+<section class="sec" id="puertos">
+  <div class="sec-hdr"><span class="sec-tag t-port">Puertos & Hidrovía Zárate–Campana</span><div class="sec-rule"></div></div>
+  <div class="featured">
+    <div>
+      <h2 class="feat-hl">Choque de buques en Campana y récord de camiones en el Up River: la semana intensa de la hidrovía</h2>
+      <p class="byline">ArgenPorts · 8 de mayo de 2026</p>
+      <div class="body">
+        <p>La semana fue movida en la hidrovía Paraná. El hecho más llamativo fue el choque en Campana: el buque químico <em>Ginga Bobcat</em>, de 160 metros de eslora, perdió el control por el denominado "efecto de banco" —fenómeno hidrodinámico que succionó su popa hacia la margen— y colisionó contra el petrolero <em>Helios</em>, que operaba amarrado en la terminal. Un remolcador que minutos antes había trabajado con el <em>Morning Champion</em> en Zárate evitó que el incidente se convirtiera en tragedia.</p>
+        <p>Más allá del incidente, la actividad de carga no se detuvo. El <em>Isabela Island</em> zarpó con 27.000 toneladas de barras de acero con destino a Estados Unidos, mientras el <em>Vezhen</em> — de 190 metros y bandera de Malta — cargó 18.500 toneladas de tubos Siderca rumbo a Canadá. En la terminal de PAE, el buque <em>Golf</em> despachó 32.500 toneladas de petcoke hacia China.</p>
+        <p>En el Up River, la hidrovía trabaja al límite. Según la Bolsa de Comercio de Rosario, más de 850.000 camiones ya descargaron granos en lo que va de 2026, con un récord semanal de 73.000 unidades. El maíz lidera con 9,76 millones de toneladas embarcadas en marzo-abril, un salto del 45% interanual. Vietnam es el principal comprador con el 17%, seguido por Egipto y Argelia.</p>
+      </div>
+    </div>
+    <div>
+      <table class="tbl">
+        <thead><tr><th>Buque</th><th>Carga</th><th>Destino</th></tr></thead>
+        <tbody>
+          <tr><td><em>Isabela Island</em></td><td>Barras de acero</td><td>EE.UU. — 27.000 t</td></tr>
+          <tr><td><em>Vezhen</em></td><td>Tubos Siderca</td><td>Canadá — 18.500 t</td></tr>
+          <tr><td><em>ETG Mishima</em></td><td>Mineral de hierro</td><td>Entrada — 45.000 t</td></tr>
+          <tr><td><em>Golf</em></td><td>Petcoke (PAE)</td><td>China — 32.500 t</td></tr>
+          <tr><td><em>Ginga Bobcat</em></td><td>Químico (incidente)</td><td>En investigación</td></tr>
+        </tbody>
+      </table>
+      <div class="sbox" style="margin-top:1rem">
+        <div class="sbox-lbl">Puerto Campana — perfil de cargas</div>
+        <p>Hidrocarburos y derivados · Fertilizantes · Mineral de hierro · Caños sin costura · Productos embolsados · Forestales</p>
+      </div>
+      <div class="sbox">
+        <div class="sbox-lbl">Puerto Zárate — perfil de cargas</div>
+        <p>Carga general · Big bags · Azúcar · Agroquímicos · Combustibles regionales</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PETRÓLEO -->
+<!-- ══════════════════════════════════════════ -->
+<section class="sec" id="petroleo">
+  <div class="sec-hdr"><span class="sec-tag t-oil">Petróleo & Gas — Vaca Muerta</span><div class="sec-rule"></div></div>
+  <div class="featured">
+    <div>
+      <h2 class="feat-hl">Argentina rompe récords: superávit energético histórico, YPF bate su mejor trimestre y el VMOS completa su última soldadura</h2>
+      <p class="byline">Infobae · El Economista · Bloomberg Línea · Mayo 2026</p>
+      <div class="kpi-row kpi-3">
+        <div class="kpi"><div class="kpi-num">US$2.837M</div><div class="kpi-lbl">Exportaciones energéticas Q1 2026</div></div>
+        <div class="kpi"><div class="kpi-num">US$1.594M</div><div class="kpi-lbl">EBITDA YPF Q1 — récord histórico</div></div>
+        <div class="kpi"><div class="kpi-num">900.000</div><div class="kpi-lbl">Barriles/día proyectados 2026</div></div>
+      </div>
+      <div class="body">
+        <p>Argentina atraviesa un cambio de régimen energético sin precedentes. En el primer trimestre de 2026, las exportaciones energéticas totalizaron US$2.837 millones mientras las importaciones cayeron un 35,7% a apenas US$432 millones. En marzo, el superávit mensual llegó a US$1.090 millones — el mayor para un mes individual desde que se tiene registro. El FMI destacó que Argentina "sigue atravesando relativamente bien los efectos indirectos de la guerra en Medio Oriente, gracias a su condición de exportador neto de energía".</p>
+        <p>YPF presentó sus mejores resultados trimestrales de la historia: EBITDA ajustado de US$1.594 millones, con un margen del 32% sobre ingresos y una mejora del 28% respecto al mismo período de 2025. Las refinerías procesaron un récord de 344.000 barriles diarios. La Bolsa de Comercio de Rosario proyecta que la producción total de petróleo podría superar los 900.000 barriles diarios en 2026 — lo que implicaría superar el récord histórico de 1998.</p>
+        <p>El hito de la semana es el oleoducto VMOS (Vaca Muerta Oil Sur): completó su última soldadura automática. El proyecto, con una inversión de US$3.000 millones, conecta Vaca Muerta con el Atlántico en Punta Colorada (Río Negro) a lo largo de más de 400 km. Comenzará a despachar 180.000 barriles diarios desde fines de 2026, escalando a 550.000 en 2027. El crudo Medanito comenzó además a negociarse con premio sobre el Brent — algo históricamente inusual para el petróleo argentino.</p>
+      </div>
+    </div>
+    <div>
+      <div class="pq">"El VMOS despachará 180.000 barriles diarios desde fines de 2026, con terminal offshore para grandes buques VLCC que abrirán el mercado asiático."<cite>— Horacio Marín, CEO de YPF</cite></div>
+      <div class="sbox">
+        <div class="sbox-lbl">VMOS — Vaca Muerta Oil Sur</div>
+        <p>+400 km · Añelo (Neuquén) → Punta Colorada (Río Negro) · US$3.000M de inversión · Última soldadura completada · Operativo fines 2026 · Capacidad inicial: 180.000 barriles/día · Meta 2027: 550.000 barriles/día</p>
+      </div>
+      <div class="sbox">
+        <div class="sbox-lbl">Proyecto GNL Argentina</div>
+        <p>YPF + PAE + Shell + Eni + ADNOC · Decisión final de inversión: US$7.000M · Buque licuefactor <em>Hilli Episeyo</em> llega a Río Negro en 2027 · Meta: 12 millones de toneladas/año de GNL · Nuevos bloques en Vaca Muerta adquiridos en abril 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- AGRO -->
+<!-- ══════════════════════════════════════════ -->
+<section class="sec" id="agro">
+  <div class="sec-hdr"><span class="sec-tag t-agro">Agroindustria & Exportaciones</span><div class="sec-rule"></div></div>
+  <div class="grid">
+    <div class="card">
+      <h3 class="art-hl">El maíz bate récords: 45% más de embarques que el año pasado</h3>
+      <p class="card-meta">Bolsa de Comercio de Rosario · Mayo 2026</p>
+      <p class="card-desc">Entre marzo y abril se embarcaron 9,76 millones de toneladas de maíz argentino, un salto del 45% respecto al mismo período del año anterior. Vietnam lidera las compras con el 17% de participación, seguido por Egipto y Argelia. África ganó peso y concentra cerca del 38% de las importaciones de maíz argentino de la nueva campaña. El ingreso de camiones al Gran Rosario superó las 850.000 unidades en lo que va de 2026, con un récord semanal de 73.000 unidades a comienzos de mayo.</p>
+    </div>
+    <div class="card">
+      <h3 class="art-hl">Cosecha récord impulsa al sistema portuario al límite de su capacidad</h3>
+      <p class="card-meta">ArgenPorts · 8 de mayo de 2026</p>
+      <p class="card-desc">La combinación de cosecha récord y fuerte demanda internacional genera una exigencia máxima sobre la infraestructura vial, ferroviaria y portuaria del Up River. Las terminales del Gran Rosario operan sin pausa, con el maíz como principal protagonista pero con la soja y sus subproductos también en alza. El complejo fluvial-industrial del Paraná se consolida como uno de los principales motores del comercio exterior argentino.</p>
+    </div>
+    <div class="card">
+      <h3 class="art-hl">El agro demanda más acero: Ternium apunta a maquinaria agrícola y silos</h3>
+      <p class="card-meta">iProfesional · 5 de mayo de 2026</p>
+      <p class="card-desc">Ternium Argentina identificó al sector agropecuario como uno de los pilares de su nueva estrategia comercial. La producción agrícola en expansión demanda equipamiento, silos, maquinaria y estructuras metálicas que la siderúrgica busca proveer desde sus plantas de Ramallo y Ensenada. El agro se convierte así en cliente directo e indirecto de la industria del acero.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- AUTO -->
+<!-- ══════════════════════════════════════════ -->
+<section class="sec" id="auto">
+  <div class="sec-hdr"><span class="sec-tag t-auto">Industria Automotriz</span><div class="sec-rule"></div></div>
+  <div class="grid">
+    <div class="card">
+      <h3 class="art-hl">El sector automotriz, entre la apertura de importaciones y la presión exportadora</h3>
+      <p class="card-meta">Redacción Industrial · Mayo 2026</p>
+      <p class="card-desc">La industria automotriz argentina enfrenta una coyuntura dual: la apertura de importaciones presiona sobre la producción local, mientras que las terminales instaladas —Toyota, Ford, Volkswagen, Stellantis y Renault— sostienen su ritmo exportador hacia Brasil y el resto de Latinoamérica. El RIGI genera expectativas de nuevas inversiones en plataformas de vehículos híbridos y eléctricos.</p>
+    </div>
+    <div class="card">
+      <h3 class="art-hl">Ternium: menor demanda de la automotriz, pero resiliencia en autopartes de exportación</h3>
+      <p class="card-meta">iProfesional · 5 de mayo de 2026</p>
+      <p class="card-desc">Desde Ternium confirmaron que la demanda de acero para el sector automotriz local sigue rezagada, afectada por la debilidad del consumo interno y la mayor competencia de importaciones. Sin embargo, las autopartes destinadas a exportación —principalmente hacia Brasil— mantienen un ritmo sostenido y representan una oportunidad para que la cadena siderúrgica argentina se reposicione.</p>
+    </div>
+    <div class="card">
+      <h3 class="art-hl">Zárate: polo automotriz sobre la hidrovía</h3>
+      <p class="card-meta">GlobalPorts · Datos sectoriales</p>
+      <p class="card-desc">Zárate concentra una parte significativa de la industria automotriz argentina sobre la ribera del Paraná. La radicación de terminales y sus cadenas de valor aprovecha la conectividad fluvial para importar insumos y exportar vehículos terminados. El corredor norte productivo suma así a la automotriz como pilar industrial junto a la energía y los agroquímicos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- MINERÍA -->
+<!-- ══════════════════════════════════════════ -->
+<section class="sec" id="mineria">
+  <div class="sec-hdr"><span class="sec-tag t-mining">Minería & Litio</span><div class="sec-rule"></div></div>
+  <div class="featured">
+    <div>
+      <h2 class="feat-hl">La minería argentina proyecta US$9.000 millones en exportaciones: el litio se triplicó y el cobre es la gran apuesta</h2>
+      <p class="byline">CAEM · Ámbito · El Economista · 7–9 de mayo de 2026</p>
+      <div class="kpi-row kpi-3">
+        <div class="kpi"><div class="kpi-num">US$9.000M</div><div class="kpi-lbl">Exportaciones proyectadas 2026</div></div>
+        <div class="kpi"><div class="kpi-num">116.000 t</div><div class="kpi-lbl">Carbonato de litio 2025 (vs 35.000 en 2022)</div></div>
+        <div class="kpi"><div class="kpi-num">US$42.000M</div><div class="kpi-lbl">Inversiones bajo RIGI aprobadas</div></div>
+      </div>
+      <div class="body">
+        <p>La Cámara Argentina de Empresas Mineras (CAEM) presentó esta semana un informe que marca un hito: el sector proyecta superar los US$9.000 millones en exportaciones en 2026, un salto del 49% respecto a los US$6.056 millones de 2025. La cifra es "conservadora", según el presidente de la cámara Roberto Cacciola: si los precios del oro, la plata y el litio se mantienen, el número podría superar los US$10.000 millones.</p>
+        <p>El dato más llamativo es el del litio. La producción de carbonato equivalente pasó de 35.000 toneladas en 2022 a 116.000 en 2025 —una triplicación en tres años— y se proyectan exportaciones por más de US$1.400 millones en 2026. Catamarca, Jujuy y Salta concentran el mayor desarrollo, con varias plantas en proceso de ampliación. El oro lidera en valor exportado con US$4.094 millones en 2025, aunque la producción física sigue cayendo.</p>
+        <p>La gran apuesta de mediano plazo es el cobre. Proyectos como Agua Rica-MARA (US$3.800M) y El Pachón (US$9.500M) de Glencore podrían ser aprobados bajo el RIGI en los próximos 45 a 60 días. De cumplirse las proyecciones, hacia 2032 la minería argentina podría exportar US$22.000 millones anuales y generar 200.000 empleos directos e indirectos.</p>
+      </div>
+    </div>
+    <div>
+      <div class="pq">"Estos 9.000 millones de 2026 son muy conservadores. Si los precios del oro, la plata y el litio se mantienen, ese valor puede subir más de US$1.000 millones."<cite>— Roberto Cacciola, presidente de CAEM</cite></div>
+      <div class="sbox">
+        <div class="sbox-lbl">Provincias con mayor peso minero</div>
+        <ul>
+          <li>Catamarca — 93,2% de su economía</li>
+          <li>Santa Cruz — 85,5%</li>
+          <li>San Juan — 85,4%</li>
+          <li>Jujuy — 80,6%</li>
+          <li>Salta — 44,2%</li>
+        </ul>
+      </div>
+      <div class="sbox">
+        <div class="sbox-lbl">Proyectos cobre próximos al RIGI</div>
+        <p>Agua Rica-MARA (Glencore) — US$3.800M · El Pachón (Glencore) — US$9.500M · Vicuña — US$18.104M · Aprobaciones esperadas en 45–60 días</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>La Industrial</strong> — Revista dominical de industria argentina<br>
+  Edición del domingo 11 de mayo de 2026<br>
+  Fuentes: Ámbito Financiero · iProfesional · Infobae · ArgenPorts · El Economista · Bloomberg Línea · CAEM · BCR<br>
+  <span style="opacity:.45">© 2026 La Industrial · Hecho en Argentina · Sin publicidad</span>
+</footer>
+
+</body>
+</html>
